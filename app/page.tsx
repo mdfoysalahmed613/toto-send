@@ -1,65 +1,172 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Zap, FileText, Users, BarChart3, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex min-h-screen flex-col">
+      {/* Navbar */}
+      <header className="border-b">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+          <div className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Zap className="h-4 w-4" />
+            </div>
+            <span className="text-lg font-bold">Toto Send</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" asChild>
+              <Link href="/login">Sign in</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/signup">Get Started</Link>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <main className="flex-1">
+        <section className="mx-auto max-w-6xl px-4 py-24 text-center">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            Freelancer Payment
+            <br />
+            Management with{" "}
+            <span className="text-primary">HOT Pay</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            Generate crypto payment links, send invoices, and track payments.
+            Built for freelancers who accept NEAR and HOT tokens.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <Button size="lg" asChild>
+              <Link href="/signup">
+                Start for Free
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/login">Sign in</Link>
+            </Button>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="border-t bg-muted/40 py-20">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+              Everything you need to get paid
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
+              A full freelancer payment management system powered by HOT Pay
+            </p>
+
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-lg border bg-background p-6">
+                <FileText className="h-8 w-8 text-primary" />
+                <h3 className="mt-4 font-semibold">Invoice System</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Create invoices with auto-generated HOT Pay links. Track paid
+                  and unpaid invoices in one place.
+                </p>
+              </div>
+
+              <div className="rounded-lg border bg-background p-6">
+                <Users className="h-8 w-8 text-primary" />
+                <h3 className="mt-4 font-semibold">Client Management</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Manage multiple clients, their projects, and payment history
+                  from a single dashboard.
+                </p>
+              </div>
+
+              <div className="rounded-lg border bg-background p-6">
+                <BarChart3 className="h-8 w-8 text-primary" />
+                <h3 className="mt-4 font-semibold">Analytics Dashboard</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Track total earnings, pending payments, and monthly revenue
+                  trends at a glance.
+                </p>
+              </div>
+
+              <div className="rounded-lg border bg-background p-6">
+                <Zap className="h-8 w-8 text-primary" />
+                <h3 className="mt-4 font-semibold">HOT Pay Integration</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Accept NEAR, HOT, USDT, and USDC. Clients click a link and pay
+                  directly from their wallet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section className="py-20">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+              How it works
+            </h2>
+            <div className="mt-12 grid gap-8 sm:grid-cols-3">
+              <div className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
+                  1
+                </div>
+                <h3 className="mt-4 font-semibold">Create an invoice</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Add your client, set the amount, and a payment link is
+                  generated automatically.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
+                  2
+                </div>
+                <h3 className="mt-4 font-semibold">Share the link</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Send the invoice page or direct HOT Pay link to your client.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground text-lg font-bold">
+                  3
+                </div>
+                <h3 className="mt-4 font-semibold">Get paid</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Client pays via HOT Pay. The invoice is marked as paid
+                  automatically via webhook.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="border-t bg-muted/40 py-16">
+          <div className="mx-auto max-w-6xl px-4 text-center">
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              Ready to get paid in crypto?
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Set up your wallet, create your first invoice, and start accepting
+              payments today.
+            </p>
+            <Button size="lg" className="mt-6" asChild>
+              <Link href="/signup">
+                Get Started Free
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </section>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t py-8">
+        <div className="mx-auto max-w-6xl px-4 text-center text-sm text-muted-foreground">
+          Toto Send &mdash; Freelancer payment management powered by HOT Pay
+        </div>
+      </footer>
     </div>
   );
 }
